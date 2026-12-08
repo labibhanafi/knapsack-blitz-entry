@@ -95,11 +95,13 @@ def _solve_case(raw, W):
     items = []
     append = items.append
     for w, v in raw:
-        if w <= W:
+        if w <= W and v:
+            # Zero-value items are dropped entirely: they can never raise
+            # the total, and keeping them out of tw lets the all-fit fast
+            # path below trigger whenever the kept items alone fit.
             tw += w
-            if v:
-                tv += v
-                append((w, v))
+            tv += v
+            append((w, v))
     if not items:
         return 0
     if tw <= W:
